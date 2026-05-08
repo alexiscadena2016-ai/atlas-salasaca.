@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Atlas Ecodiagnóstico - Salasaca | Josue Cadena</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: sans-serif; margin: 0; background: #f0f2f5; }
+        header { background: #1a5276; color: white; padding: 20px; text-align: center; }
+        .container { max-width: 1100px; margin: auto; padding: 20px; }
+        .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        #map { height: 450px; width: 100%; border-radius: 8px; }
+        h2 { color: #1a5276; border-left: 5px solid #e67e22; padding-left: 10px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Atlas Ecodiagnóstico Virtual: Salasaca</h1>
+    <p>Ingeniería en TI | Universidad Tecnológica Indoamérica</p>
+</header>
+<div class="container">
+    <div class="grid">
+        <div class="card">
+            <h2>Mapa de Riesgo y Cultura (SIG)</h2>
+            <div id="map"></div>
+        </div>
+        <div class="card">
+            <h2>Realidad Nacional</h2>
+            <canvas id="radarChart"></canvas>
+            <hr>
+            <canvas id="barChart"></canvas>
+        </div>
+    </div>
+</div>
+<script>
+    const map = L.map('map').setView([-1.334, -78.566], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+    
+    // Marcadores Culturales
+    L.marker([-1.336, -78.566]).addTo(map).bindPopup("<b>Plaza de Tapices</b><br>Simbología Ancestral");
+    L.marker([-1.334, -78.564]).addTo(map).bindPopup("<b>Taller Kayambi</b><br>Técnica de Telar");
+
+    // Riesgo de Erosión (Simulación QGIS)
+    L.polygon([[-1.340, -78.575], [-1.340, -78.570], [-1.335, -78.572]], {color: 'red', fillOpacity: 0.5}).addTo(map).bindPopup("Riesgo de Erosión ALTO");
+
+    // Gráficos Chart.js
+    new Chart(document.getElementById('radarChart'), {
+        type: 'radar',
+        data: {
+            labels: ['Artesanía', 'Agricultura', 'Educación', 'Salud', 'TI'],
+            datasets: [{ label: 'Salasaca', data: [95, 80, 70, 65, 60], borderColor: '#1a5276' }]
+        }
+    });
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Salasaca', 'Quisapincha'],
+            datasets: [{ label: 'NBI (%)', data: [42, 48], backgroundColor: ['#1a5276', '#e67e22'] }]
+        }
+    });
+</script>
+</body>
+</html>
